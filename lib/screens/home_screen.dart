@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'tarif_detay_ekrani.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -83,18 +84,21 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 15),
 
             recipeCard(
+              context,
               "Tiramisu",
               "30 dk • Orta • 4 kişi",
               Icons.cake,
             ),
 
             recipeCard(
+              context,
               "Kremalı Mantarlı Makarna",
               "20 dk • Kolay • 2 kişilik",
               Icons.restaurant,
             ),
 
             recipeCard(
+              context,
               "Risotto",
               "35 dk • Orta • 3 kişilik",
               Icons.rice_bowl,
@@ -129,6 +133,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   static Widget recipeCard(
+    BuildContext context,
     String name,
     String info,
     IconData icon,
@@ -141,17 +146,30 @@ class HomeScreen extends StatelessWidget {
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.all(12),
+
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const TarifDetayEkrani(),
+            ),
+          );
+        },
+
         leading: CircleAvatar(
           backgroundColor: const Color(0xFFFFE1D0),
           child: Icon(icon, color: brown),
         ),
+
         title: Text(
           name,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
           ),
         ),
+
         subtitle: Text(info),
+
         trailing: const Icon(
           Icons.favorite_border,
           color: brown,
